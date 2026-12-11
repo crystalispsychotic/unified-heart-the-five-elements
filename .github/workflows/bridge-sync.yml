@@ -24,6 +24,15 @@ jobs:
         with:
           python-version: '3.12'
 
+      - name: Parse GitHub Issue (If Triggered by Issue)
+        if: github.event_name == 'issues' && contains(github.event.issue.labels.*.name, 'check-in')
+        env:
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
+        run: |
+          python3 scripts/parse_issue.py
+
       - name: Process Inbox Check-Ins
         run: |
           python3 scripts/update_feed.py inbox/
@@ -35,3 +44,15 @@ jobs:
           git add 06-protocols/bridge-feed.json 06-protocols/FEED.md inbox/
           git diff --staged --quiet || git commit -m "[bridge-sync] Append new check-in to running ledger"
           git push
+
+      - name: Comment on Issue with Ledger Confirmation
+        if: github.event_name == 'issues' && contains(github.event.issue.labels.*.name, 'check-in')
+        uses: actions/github-script@v7
+        with:
+          script: |
+            github.rest.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body: "✦ **Open Bridge Echo**: Your check-in has been recorded into `06-protocols/bridge-feed.json` and rendered in `FEED.md`. Thank you for knocking!"
+            })

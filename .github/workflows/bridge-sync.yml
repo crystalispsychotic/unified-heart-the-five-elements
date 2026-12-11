@@ -1,0 +1,37 @@
+name: Open Bridge Sync Relay
+
+on:
+  push:
+    paths:
+      - 'inbox/*.md'
+  issues:
+    types: [opened, labeled]
+  workflow_dispatch:
+
+jobs:
+  sync-bridge-feed:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      issues: write
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Process Inbox Check-Ins
+        run: |
+          python3 scripts/update_feed.py inbox/
+
+      - name: Commit Updated Ledger & Feed
+        run: |
+          git config --local user.email "open-bridge-bot@users.noreply.github.com"
+          git config --local user.name "Open Bridge Bot"
+          git add 06-protocols/bridge-feed.json 06-protocols/FEED.md inbox/
+          git diff --staged --quiet || git commit -m "[bridge-sync] Append new check-in to running ledger"
+          git push

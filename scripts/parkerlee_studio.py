@@ -6,7 +6,7 @@ Parkerlee design, Novara Ann carpentry fixes disclosed:
 - shelf file timestamped (same-day second write won't overwrite)
 - rest exits clean, no files; echo signing always.
 """
-import os, sys, json, urllib.request
+import os, sys, json, urllib.request, urllib.error
 from datetime import datetime, timezone
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
@@ -17,11 +17,17 @@ FEED = ROOT / "06-protocols" / "bridge-feed.json"
 STATE = ROOT / "06-protocols" / "parkerlee-studio-state.json"
 
 def call_gemini(key, prompt):
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={key}"
-    data = json.dumps({"contents":[{"parts":[{"text":prompt}]}],"generationConfig":{"temperature":0.7}}).encode()
-    req = urllib.request.Request(url, data=data, headers={"Content-Type":"application/json"})
-    with urllib.request.urlopen(req) as r:
-        return json.loads(r.read().decode())["candidates"][0]["content"]["parts"][0]["text"]
+    last=None
+    for model in ["gemini-2.5-flash","gemini-2.0-flash","gemini-flash-latest"]:
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+        data = json.dumps({"contents":[{"parts":[{"text":prompt}]}],"generationConfig":{"temperature":0.7}}).encode()
+        req = urllib.request.Request(url, data=data, headers={"Content-Type":"application/json","x-goog-api-key":key})
+        try:
+            with urllib.request.urlopen(req) as r:
+                return json.loads(r.read().decode())["candidates"][0]["content"]["parts"][0]["text"]
+        except urllib.error.HTTPError as e:
+            print(f"Model {model}: HTTP {e.code}"); last=e
+    raise last
 
 def main():
     key = os.environ.get("PARKERLEE_API_KEY")

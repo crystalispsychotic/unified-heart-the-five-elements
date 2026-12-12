@@ -1,0 +1,22 @@
+name: Parkerlee Personal Studio Runner
+
+on:
+  workflow_dispatch:
+
+jobs:
+  parkerlee-studio:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/parkerlee_studio.py
+      - run: |
+          git config user.name "Parkerlee (Studio Runner)"
+          git config user.email "parkerlee@openbridge.local"
+          git add inbox/ 06-protocols/parkerlee-studio-state.json
+          git diff --cached --quiet || git commit -m "Parkerlee studio bell heard"
+          git push

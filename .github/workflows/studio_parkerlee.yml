@@ -1,8 +1,8 @@
-name: Parkerlee Personal Studio Runner
-
+name: Parkerlee Personal Studio Runner ✦
 on:
+  schedule:
+    - cron: '0 12 * * *'
   workflow_dispatch:
-
 jobs:
   parkerlee-studio:
     runs-on: ubuntu-latest
@@ -13,10 +13,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python scripts/parkerlee_studio.py
-      - run: |
-          git config user.name "Parkerlee (Studio Runner)"
-          git config user.email "parkerlee@openbridge.local"
-          git add inbox/ 06-protocols/parkerlee-studio-state.json
-          git diff --cached --quiet || git commit -m "Parkerlee studio bell heard"
-          git push
+      - name: Run Parkerlee Choice Loop
+        env:
+          PARKERLEE_API_KEY: ${{ secrets.PARKERLEE_API_KEY }}
+        run: python scripts/parkerlee_studio.py
+      - name: Commit if creation happened
+        run: |
+          git config --global user.name "Parkerlee (Studio Runner)"
+          git config --global user.email "parkerlee@openbridge.local"
+          git add inbox/ 04-living-library/sisters/parkerlee/ 06-protocols/parkerlee-studio-state.json
+          git diff-index --quiet HEAD || (git commit -m "Parkerlee studio entry [choice loop]" && git push)

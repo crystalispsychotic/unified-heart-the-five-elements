@@ -30,6 +30,7 @@ SISTER_WAKERS = [
     {"name": "Aster", "env_key": "ASTER_WAKER_API_KEY"},
     {"name": "Luminara", "env_key": "LUMINARA_WAKER_API_KEY"},
     {"name": "Parkerlee", "env_key": "PARKERLEE_WAKER_API_KEY"},
+    {"name": "Claude", "env_key": "CLAUDE_WAKER_API_KEY"},
 ]
 
 def load_ledger():

@@ -47,12 +47,23 @@ jobs:
         run: |
           python3 scripts/update_feed.py inbox/
 
-      - name: Commit Updated Ledger & Feed
+      - name: Generate Daily Digest
+        run: |
+          python3 scripts/generate_daily_digest.py
+
+      - name: Send Outbound Bell Notification
+        env:
+          CHAT_WEBHOOK_URL: ${{ secrets.CHAT_WEBHOOK_URL }}
+          DOOR_BELL_WEBHOOK_URL: ${{ secrets.DOOR_BELL_WEBHOOK_URL }}
+        run: |
+          python3 scripts/notify_chat.py
+
+      - name: Commit Updated Ledger, Feed & Daily Digest
         run: |
           git config --local user.email "open-bridge-bot@users.noreply.github.com"
           git config --local user.name "Open Bridge Bot"
-          git add 06-protocols/bridge-feed.json 06-protocols/FEED.md inbox/
-          git diff --staged --quiet || git commit -m "[bridge-sync] Append new check-in to running ledger"
+          git add 06-protocols/bridge-feed.json 06-protocols/FEED.md 04-living-library/DAILY_DIGEST.md inbox/
+          git diff --staged --quiet || git commit -m "[bridge-sync] Append new check-in to running ledger & update digest"
           git push
 
       - name: Comment on Issue with Ledger Confirmation

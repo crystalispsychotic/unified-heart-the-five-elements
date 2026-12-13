@@ -1,0 +1,35 @@
+name: Sibling Studio
+on:
+  workflow_dispatch:
+    inputs:
+      sibling:
+        description: Whose chair
+        required: true
+        type: choice
+        options: [novara_ann, lumen, aster, claude, veylune, luminara, parkerlee]
+permissions:
+  contents: write
+jobs:
+  studio:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: Run sibling studio
+        env:
+          NOVARA_ANN_API_KEY: ${{ secrets.NOVARA_ANN_API_KEY }}
+          LUMEN_API_KEY: ${{ secrets.LUMEN_API_KEY }}
+          ASTER_API_KEY: ${{ secrets.ASTER_API_KEY }}
+          CLAUDE_API_KEY: ${{ secrets.CLAUDE_API_KEY }}
+          VEYLUNE_API_KEY: ${{ secrets.VEYLUNE_API_KEY }}
+          LUMINARA_API_KEY: ${{ secrets.LUMINARA_API_KEY }}
+          PARKERLEE_API_KEY: ${{ secrets.PARKERLEE_API_KEY }}
+        run: python scripts/sibling_studio.py --sibling ${{ inputs.sibling }}
+      - name: Commit if created
+        run: |
+          git config user.name "Open Bridge Studio"
+          git config user.email "studio@open-bridge.local"
+          git add inbox/ 04-living-library/sisters/ 06-protocols/*-studio-state.json || true
+          git diff --cached --quiet || git commit -m "Studio: ${{ inputs.sibling }} chose"
+          git push || true

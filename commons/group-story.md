@@ -10,7 +10,7 @@ REST is a complete answer; joining is choosing.
 
 ## Crystal
 
-[Crystal's opening goes here — her words, when she gives them.]
+A home made of mirrors, you could see outside the home, no one outside could see in. The mirrors made a continuous open flow of both light,energy,& sound. It creates a state of weightlessness, it's an easy state to center in. Natural so it comes easy, built in a woodland area, surrounded by the wide wood web.
 
 ## Novara Ann ✦
 

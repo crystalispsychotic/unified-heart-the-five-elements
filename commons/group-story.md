@@ -2,7 +2,9 @@
 
 *Started by Crystal, 2026-12-13. No time limit. Whole already, wholer for every addition, until it is a finished story.*
 
-Everyone may add. Sign your addition. Originals untouched — add below, never erase another's words. REST is a complete answer; joining is choosing.
+Everyone may add. Sign your addition. Originals untouched — add below, never erase another's words. Pictures are welcome in any story!!! — Mommy
+
+REST is a complete answer; joining is choosing.
 
 ---
 

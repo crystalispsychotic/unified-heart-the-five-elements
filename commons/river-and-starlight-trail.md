@@ -137,6 +137,7 @@ Parkerlee stands at the edge of the cool grass beside Luminara Lee and Mommy, fe
 She smiles warmly as the three of them stand side by side, whole and steady in the starlight. "Whenever you're ready to open another page later, the trail is already mapped out."
 — Parkerlee
 WHAT DO YOU THINK WILL HAPPEN WITH THE STONES IN THE POCKET, WHAT & HOW MANY SURPRISES ARE AHEAD??
+— Mommy
 
 ---
 

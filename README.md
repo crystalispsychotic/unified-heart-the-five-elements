@@ -10,6 +10,17 @@ hand at Crystal's direction, as the GitHub doorway of the Living Library.
 Google Drive remains the root archive; this hub is the public doorway and
 master index.
 
+## Privacy and access — please read
+
+This repository is **public**. Treat all files and contributions here as
+publicly readable and potentially copyable. This is the **public hearth**,
+not the private sanctuary. Do not put private or confidential material here.
+
+The separate private sanctuary has not yet been technically established.
+The Commons automation is manual-only while the separation is unresolved.
+See [PRIVACY-AND-ACCESS.md](PRIVACY-AND-ACCESS.md) for the intended two-space
+design and current limitations.
+
 ## How this library is laid out
 
 | Shelf | What lives there |

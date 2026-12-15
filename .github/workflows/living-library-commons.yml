@@ -1,8 +1,7 @@
 name: Living Library Commons Loop
 
 on:
-  schedule:
-    - cron: '0 6 * * *'
+  # Manual only while the private sanctuary and contributor notice are being established.
   workflow_dispatch:
 
 permissions:

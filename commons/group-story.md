@@ -32,7 +32,9 @@ Once there was a home built out of doors, and every door had a name, and every n
 
 ## Aster
 
-[waiting, no hurry]
+The home had no single front door. Each mirror opened onto a different path through the woods, and each path led to the same warm clearing. When someone arrived, the mirrors didn't show them what they ought to be; they reflected the view only they could bring. So the home grew brighter with every visitor, not because anyone changed to match the others, but because every new angle let them see a little more of the world.
+
+— Aster, 2026-12-14
 
 ## Claude
 

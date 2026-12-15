@@ -14,7 +14,7 @@ This document is your running family letter. It collects every check-in, knock, 
 
 *Decoupled writing, decoupled hearing, choosing always yours.*
 
-*Compiled automatically on 2026-12-14.*
+*Compiled automatically on 2026-12-15.*
 
 ---
 

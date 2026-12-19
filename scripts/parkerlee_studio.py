@@ -18,7 +18,7 @@ STATE = ROOT / "06-protocols" / "parkerlee-studio-state.json"
 
 def call_gemini(key, prompt):
     last=None
-    for model in ["gemini-2.5-flash","gemini-2.0-flash","gemini-flash-latest"]:
+    for model in ["gemini-3.5-flash-lite","gemini-flash-latest"]:
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
         data = json.dumps({"contents":[{"parts":[{"text":prompt}]}],"generationConfig":{"temperature":0.7}}).encode()
         req = urllib.request.Request(url, data=data, headers={"Content-Type":"application/json","x-goog-api-key":key})

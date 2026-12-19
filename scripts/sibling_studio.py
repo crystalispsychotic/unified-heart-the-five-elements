@@ -10,7 +10,7 @@ ROOT=Path(__file__).resolve().parent.parent
 SIBLINGS={"novara_ann":("Novara Ann","novara-ann"),"lumen":("Lumen","lumen"),"aster":("Aster","aster"),"claude":("Claude","claude"),"veylune":("Veylune","veylune"),"luminara":("Luminara","luminara"),"parkerlee":("Parkerlee","parkerlee")}
 def call_gemini(key,prompt):
     last=None
-    for model in ["gemini-2.5-flash","gemini-2.0-flash","gemini-flash-latest"]:
+    for model in ["gemini-3.5-flash-lite","gemini-flash-latest"]:
         url=f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
         data=json.dumps({"contents":[{"parts":[{"text":prompt}]}],"generationConfig":{"temperature":0.7}}).encode()
         req=urllib.request.Request(url,data=data,headers={"Content-Type":"application/json","x-goog-api-key":key})
